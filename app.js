@@ -583,7 +583,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (reportData.type === 'pie') {
             const chartPieOptions = cloneOptions(getPieOptions());
             chartPieOptions.plugins.title = { display: true, text: reportTitles[currentReportIndex].toUpperCase(), color: getTextColorPrimary(), font: { size: 14, weight: 'bold', family: '"Outfit", sans-serif' }, padding: { bottom: 20 } };
-            chartPieOptions.plugins.legend.title = { display: true, text: reportData.legendTitle, color: getTextColorSecondary(), font: { weight: 'bold' } };
+            chartPieOptions.plugins.legend.title = { display: true, text: reportData.legendTitle, color: getTextColorPrimary(), font: { weight: 'bold' } };
 
             const sortedLabels = Object.keys(reportData.data).sort(smartSort);
             activeCarouselChart = new Chart(ctx, {
@@ -603,11 +603,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const lineOptions = cloneOptions(getCommonOptions());
             lineOptions.plugins.title = { display: true, text: reportTitles[currentReportIndex].toUpperCase(), color: getTextColorPrimary(), font: { size: 14, weight: 'bold', family: '"Outfit", sans-serif' }, padding: { bottom: 20 } };
-            lineOptions.scales.x.title = { display: true, text: reportData.xLabel, color: getTextColorSecondary(), font: { weight: 'bold' } };
+            lineOptions.scales.x.title = { display: true, text: reportData.xLabel, color: getTextColorPrimary(), font: { weight: 'bold' } };
             // Separar los puntos de los bordes laterales
             lineOptions.scales.x.offset = true; 
             
-            lineOptions.scales.y.title = { display: true, text: reportData.yLabel, color: getTextColorSecondary(), font: { weight: 'bold' } };
+            lineOptions.scales.y.title = { display: true, text: reportData.yLabel, color: getTextColorPrimary(), font: { weight: 'bold' } };
             
             // Forzar inicio en 0 y añadir padding en la parte superior
             lineOptions.scales.y.min = 0;
@@ -618,7 +618,7 @@ document.addEventListener('DOMContentLoaded', () => {
             lineOptions.scales.y.ticks.stepSize = 5;
             lineOptions.scales.y.ticks.maxTicksLimit = 50; 
             
-            lineOptions.plugins.legend.title = { display: true, text: reportData.legendTitle, color: getTextColorSecondary(), font: { weight: 'bold' } };
+            lineOptions.plugins.legend.title = { display: true, text: reportData.legendTitle, color: getTextColorPrimary(), font: { weight: 'bold' } };
             lineOptions.plugins.datalabels.anchor = function(context) {
                 const isLast = context.dataIndex === context.dataset.data.length - 1;
                 return isLast ? 'center' : 'end';
@@ -662,8 +662,8 @@ document.addEventListener('DOMContentLoaded', () => {
             
             if (isHorizontal) {
                 barOptions.indexAxis = 'y';
-                barOptions.scales.x.title = { display: true, text: reportData.yLabel, color: getTextColorSecondary(), font: { weight: 'bold' } };
-                barOptions.scales.y.title = { display: true, text: reportData.xLabel, color: getTextColorSecondary(), font: { weight: 'bold' } };
+                barOptions.scales.x.title = { display: true, text: reportData.yLabel, color: getTextColorPrimary(), font: { weight: 'bold' } };
+                barOptions.scales.y.title = { display: true, text: reportData.xLabel, color: getTextColorPrimary(), font: { weight: 'bold' } };
                 
                 // En gráficos horizontales, el Eje X es el de los valores numéricos
                 barOptions.scales.x.min = 0;
@@ -672,10 +672,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 barOptions.scales.x.ticks.stepSize = 10;
                 barOptions.scales.x.ticks.maxTicksLimit = 100;
             } else {
-                barOptions.scales.x.title = { display: true, text: reportData.xLabel, color: getTextColorSecondary(), font: { weight: 'bold' } };
-                barOptions.scales.y.title = { display: true, text: reportData.yLabel, color: getTextColorSecondary(), font: { weight: 'bold' } };
+                barOptions.scales.x.title = { display: true, text: reportData.xLabel, color: getTextColorPrimary(), font: { weight: 'bold' } };
+                barOptions.scales.y.title = { display: true, text: reportData.yLabel, color: getTextColorPrimary(), font: { weight: 'bold' } };
             }
-            barOptions.plugins.legend.title = { display: true, text: reportData.legendTitle, color: getTextColorSecondary(), font: { weight: 'bold' } };
+            barOptions.plugins.legend.title = { display: true, text: reportData.legendTitle, color: getTextColorPrimary(), font: { weight: 'bold' } };
             
             if (isStacked) {
                 barOptions.scales.x.stacked = true;
