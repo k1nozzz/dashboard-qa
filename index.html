@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Testing Dashboard - Mantis Analytics</title>
+    <meta name="description" content="Dashboard interactivo para el análisis de incidencias de QA de Mantis Bug Tracker.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js DataLabels Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <!-- SheetJS (xlsx) para leer Excel y CSV -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="header-titles">
+                    <h1>Dahsboard de Incidencias - Diseño de Experimentos en SI</h1>
+                    <p class="subtitle">Grupo 02 - Seccion 7936 - 2026</p>
+                </div>
+                <button class="btn-theme" id="theme-toggle">
+                    <i class="ph ph-sun"></i> <span>Modo Claro</span>
+                </button>
+            </header>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="state-container active">
+                <i class="ph ph-file-dashed state-icon"></i>
+                <h2>Esperando Datos</h2>
+                <p>Por favor, carga el archivo Excel o CSV de Mantis en el panel lateral para visualizar las métricas.</p>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="dashboard-content" class="dashboard-content">
+                <!-- Filters Section -->
+                <div class="filters-section glass-panel">
+                    <div class="filter-group">
+                        <label for="filter-project"><i class="ph ph-folder"></i> Proyecto</label>
+                        <select id="filter-project" class="filter-select">
+                            <option value="all">Todos los proyectos</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-stage"><i class="ph ph-git-merge"></i> Etapa de Revisión</label>
+                        <select id="filter-stage" class="filter-select">
+                            <option value="all">Todas las etapas</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-category"><i class="ph ph-tag"></i> Categoría</label>
+                        <select id="filter-category" class="filter-select">
+                            <option value="all">Todas las categorías</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="kpi-grid new-kpi-style">
+                    <div class="kpi-card glass-panel text-center">
+                        <div class="kpi-info">
+                            <span class="kpi-value kpi-green" id="kpi-total">0</span>
+                            <span class="kpi-label">INCIDENTES</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card glass-panel text-center">
+                        <div class="kpi-info">
+                            <span class="kpi-value kpi-green" id="kpi-dre">0%</span>
+                            <span class="kpi-label">DRE</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card glass-panel text-center">
+                        <div class="kpi-info">
+                            <span class="kpi-value kpi-green" id="kpi-tmef">0min</span>
+                            <span class="kpi-label">PROM. TMEF</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card glass-panel text-center">
+                        <div class="kpi-info">
+                            <span class="kpi-value kpi-green" id="kpi-testers">0</span>
+                            <span class="kpi-label">TESTERS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Carousel Area -->
+                <div class="carousel-container glass-panel">
+                    <div class="carousel-header">
+                        <button id="btn-prev" class="btn-nav"><i class="ph ph-caret-left"></i> Anterior</button>
+                        <div class="carousel-info">
+                            <h3 id="carousel-title">TASA DE RESOLUCIÓN DE DEFECTOS POR TESTER (QA)</h3>
+                            <span id="carousel-counter">Reporte 1 de 12</span>
+                        </div>
+                        <button id="btn-next" class="btn-nav">Siguiente <i class="ph ph-caret-right"></i></button>
+                        <div id="carousel-dots" class="carousel-dots"></div>
+                    </div>
+                    
+                    <div class="chart-wrapper">
+                        <div class="canvas-container" style="overflow-x: auto; overflow-y: auto;">
+                            <div id="chart-scroll-wrapper" style="position: relative; height: 100%; min-width: 100%;">
+                                <canvas id="active-report-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
