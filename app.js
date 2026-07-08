@@ -582,6 +582,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (reportData.type === 'pie') {
             const chartPieOptions = cloneOptions(getPieOptions());
+            chartPieOptions.plugins.title = { display: true, text: reportTitles[currentReportIndex].toUpperCase(), color: getTextColorPrimary(), font: { size: 14, weight: 'bold', family: '"Outfit", sans-serif' }, padding: { bottom: 20 } };
             chartPieOptions.plugins.legend.title = { display: true, text: reportData.legendTitle, color: getTextColorSecondary() };
 
             const sortedLabels = Object.keys(reportData.data).sort(smartSort);
@@ -601,6 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             const lineOptions = cloneOptions(getCommonOptions());
+            lineOptions.plugins.title = { display: true, text: reportTitles[currentReportIndex].toUpperCase(), color: getTextColorPrimary(), font: { size: 14, weight: 'bold', family: '"Outfit", sans-serif' }, padding: { bottom: 20 } };
             lineOptions.scales.x.title = { display: true, text: reportData.xLabel, color: getTextColorSecondary() };
             // Separar los puntos de los bordes laterales
             lineOptions.scales.x.offset = true; 
@@ -656,6 +658,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const isStacked = reportData.type === 'stacked' || reportData.type === 'stacked-horizontal';
             const isHorizontal = reportData.type === 'stacked-horizontal';
             const barOptions = cloneOptions(getCommonOptions());
+            barOptions.plugins.title = { display: true, text: reportTitles[currentReportIndex].toUpperCase(), color: getTextColorPrimary(), font: { size: 14, weight: 'bold', family: '"Outfit", sans-serif' }, padding: { bottom: 20 } };
             
             if (isHorizontal) {
                 barOptions.indexAxis = 'y';
