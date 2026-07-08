@@ -480,7 +480,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderAllStatisticalReports(data) {
         currentCarouselData = data;
-        currentReportIndex = 0;
         setupCarouselUI();
         renderCurrentReport();
     }
@@ -490,7 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
         dotsContainer.innerHTML = '';
         reportTitles.forEach((_, index) => {
             const dot = document.createElement('div');
-            dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+            dot.className = 'carousel-dot' + (index === currentReportIndex ? ' active' : '');
             dot.addEventListener('click', () => {
                 currentReportIndex = index;
                 renderCurrentReport();
